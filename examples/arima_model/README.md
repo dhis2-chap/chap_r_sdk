@@ -55,7 +55,7 @@ This example includes an `MLproject` file for direct integration with chap-core:
 
 ```bash
 # From the chap-core CLI
-chap evaluate --model-name ./examples/arima_model --dataset-csv data.csv
+chap eval --model-name ./examples/arima_model --dataset-csv data.csv --output-file eval.nc
 
 # Or run via mlflow
 mlflow run ./examples/arima_model -e train -P train_data=data.csv -P model=model.rds

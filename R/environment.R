@@ -576,7 +576,7 @@ generate_mlproject <- function(model_script = "model.R",
 
   message("Generated MLproject: ", output_path)
   message("\nThe MLproject file enables chap-core to run this model via:")
-  message("  chap evaluate --model-name ./ --dataset-csv data.csv")
+  message("  chap eval --model-name ./ --dataset-csv data.csv --output-file eval.nc")
 
   invisible(output_path)
 }

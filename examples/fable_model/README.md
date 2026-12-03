@@ -162,32 +162,34 @@ app = (
 )
 ```
 
-### Step 4: Evaluate with chap evaluate2
+### Step 4: Evaluate with chap eval
 
 Run the evaluation on your dataset:
 
 ```bash
 cd /path/to/chap-core
-uv run chap evaluate2 \
-    /path/to/your/model \
-    /path/to/dataset.csv \
-    /path/to/output.nc \
-    3 3 1 \
-    true true '' timestamp true
+uv run chap eval \
+    --model-name /path/to/your/model \
+    --dataset-csv /path/to/dataset.csv \
+    --output-file /path/to/output.nc \
+    --backtest-params.n-periods 3 \
+    --backtest-params.n-splits 3 \
+    --backtest-params.stride 1 \
+    --run-config.ignore-environment \
+    --run-config.debug \
+    --run-config.is-chapkit-model
 ```
 
 Arguments explained:
-- Model path
-- Dataset CSV path
-- Output NetCDF path
-- `n-periods`: Number of periods to predict (e.g., 3 months)
-- `n-splits`: Number of backtest splits
-- `stride`: Step size between splits
-- `ignore-environment`: Skip environment setup (use system R)
-- `debug`: Enable debug logging
-- Empty string for log-file
-- `timestamp`: Run directory type
-- `true`: is-chapkit-model flag
+- `--model-name`: Model path
+- `--dataset-csv`: Dataset CSV path
+- `--output-file`: Output NetCDF path
+- `--backtest-params.n-periods`: Number of periods to predict (e.g., 3 months)
+- `--backtest-params.n-splits`: Number of backtest splits
+- `--backtest-params.stride`: Step size between splits
+- `--run-config.ignore-environment`: Skip environment setup (use system R)
+- `--run-config.debug`: Enable debug logging
+- `--run-config.is-chapkit-model`: The model is served through chapkit
 
 ### Step 5: Export and Analyze Metrics
 

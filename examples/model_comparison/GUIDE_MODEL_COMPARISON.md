@@ -9,7 +9,7 @@ The model comparison workflow is:
 1. Create a configurable R model that supports multiple model types
 2. Set up the chapkit integration (main.py)
 3. Create configuration files for each model variant
-4. Run evaluations using `chap evaluate2`
+4. Run evaluations using `chap eval`
 5. Export and analyze metrics
 
 ## Prerequisites
@@ -58,7 +58,7 @@ fit_model <- function(data, model_type) {
 
 **Solution**: Check that:
 1. Your `main.py` includes the configuration in the schema
-2. The YAML file path is correct in the evaluate2 command
+2. The YAML file path is correct in the `chap eval` command
 3. The YAML keys match what your R code expects
 
 ```yaml
@@ -127,7 +127,7 @@ echo "model_type: NNETAR" > config_NNETAR.yaml
 ```bash
 cd /path/to/chap-core
 
-uv run chap evaluate2 \
+uv run chap eval \
     --model-name="/path/to/your/model" \
     --dataset-csv="/path/to/data.csv" \
     --output-file="/tmp/output.nc" \
@@ -146,13 +146,13 @@ uv run chap evaluate2 \
 Cannot specify token '' positionally for parameter 'run-config.debug'
 ```
 
-**Cause**: The `chap evaluate2` command uses cyclopts which has specific parsing rules. Mixing positional and named arguments can cause issues.
+**Cause**: The `chap eval` command uses cyclopts which has specific parsing rules. Mixing positional and named arguments can cause issues.
 
 **Solutions**:
 
 1. **Use ALL named arguments** (recommended):
 ```bash
-uv run chap evaluate2 \
+uv run chap eval \
     --model-name="/path/to/model" \
     --dataset-csv="/path/to/data.csv" \
     --output-file="/tmp/output.nc" \
@@ -161,12 +161,12 @@ uv run chap evaluate2 \
 
 2. **Run via bash subprocess** (workaround):
 ```bash
-/bin/bash -c 'uv run chap evaluate2 --model-name=... --dataset-csv=...'
+/bin/bash -c 'uv run chap eval --model-name=... --dataset-csv=...'
 ```
 
 3. **Check help for exact syntax**:
 ```bash
-uv run chap evaluate2 --help
+uv run chap eval --help
 ```
 
 ### Difficulty: Port Already in Use
@@ -180,7 +180,7 @@ OSError: [Errno 48] Address already in use
 
 **Solution**: Kill orphan processes before running:
 ```bash
-pkill -9 -f "evaluate2"
+pkill -9 -f "chap eval"
 pkill -9 -f "fastapi"
 # Or find specific processes:
 lsof -i :8001 | grep LISTEN
@@ -209,7 +209,7 @@ set -e  # Exit on first error
 
 for model_type in ETS ARIMA NNETAR; do
     echo "Running $model_type..."
-    uv run chap evaluate2 \
+    uv run chap eval \
         --model-name="$MODEL_DIR" \
         --dataset-csv="$DATA_FILE" \
         --output-file="/tmp/${model_type}.nc" \
@@ -309,7 +309,7 @@ for model_type in $MODEL_TYPES; do
 done
 
 # Kill any orphan processes
-pkill -9 -f "evaluate2" 2>/dev/null || true
+pkill -9 -f "chap eval" 2>/dev/null || true
 pkill -9 -f "fastapi" 2>/dev/null || true
 
 cd $Chap_CORE
@@ -328,7 +328,7 @@ for dataset in $DATASETS; do
 
         echo "Running: ${dataset} / ${model_type}"
 
-        uv run chap evaluate2 \
+        uv run chap eval \
             --model-name="${MODEL_DIR}" \
             --dataset-csv="${DATA_DIR}/${dataset}.csv" \
             --output-file="${output_file}" \
