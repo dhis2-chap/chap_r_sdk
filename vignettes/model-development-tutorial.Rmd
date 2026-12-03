@@ -295,7 +295,7 @@ entry_points:
 Once you have the MLproject and renv.lock files, run your model with chap-core:
 
 ```bash
-chap evaluate --model-name ./my_model_directory --dataset-csv data.csv
+chap eval --model-name ./my_model_directory --dataset-csv data.csv --output-file eval.nc
 ```
 
 See `examples/arima_model/` for a complete example with renv and MLproject.

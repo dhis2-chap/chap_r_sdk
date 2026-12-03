@@ -63,7 +63,7 @@ model_type: NNETAR
 cd /path/to/chap-core
 
 # Single evaluation
-uv run chap evaluate2 \
+uv run chap eval \
     --model-name="/path/to/chap_r_sdk/examples/model_comparison" \
     --dataset-csv="/path/to/data.csv" \
     --output-file="/tmp/output.nc" \
